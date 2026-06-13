@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+artifacts/cache/
+artifacts/matplotlib/
+artifacts/models/
+artifacts/ipython/
+
+data/processed/*.csv.gz
