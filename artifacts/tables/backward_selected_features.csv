@@ -1,0 +1,16 @@
+feature
+ema__return_ema_200
+tech__obv_ema_30
+roll__return_median_14
+roll__return_min_21
+tech__stoch_d_7
+roll__return_max_3
+roll__log_volume_std_63
+tech__bollinger_width_50
+roll__return_q25_14
+roll__return_q75_63
+stat__return_autocorr_w63_lag2
+tech__stoch_d_21
+roll__return_q75_3
+roll__log_volume_std_21
+roll__return_q25_42

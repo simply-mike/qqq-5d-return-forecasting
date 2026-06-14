@@ -1,0 +1,5 @@
+stage,n_features
+initial,695
+after_low_variance_filter,695
+after_correlation_filter,420
+top_50_by_random_forest,50

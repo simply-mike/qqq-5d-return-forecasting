@@ -1,0 +1,3 @@
+iteration,action,feature,metric,cv_loss,relative_improvement,accepted,n_features
+1,add,roll__return_median_14,rmse,0.02587684384685953,inf,True,1
+2,add,roll__return_q75_7,rmse,0.025801675292465565,0.0029048579045735457,False,1

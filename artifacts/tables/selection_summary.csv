@@ -1,0 +1,5 @@
+method,n_features
+RandomForest top-50,50
+Forward Selection,1
+Backward Selection,15
+Forward/Backward intersection,1

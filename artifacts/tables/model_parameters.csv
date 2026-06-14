@@ -1,0 +1,8 @@
+model,feature_set,backend,best_params
+Ridge,rf_top_50,sklearn,{'model__alpha': 1000}
+XGBoost,rf_top_50,xgboost,"{'learning_rate': 0.05, 'max_depth': 3, 'n_estimators': 100, 'subsample': 0.8}"
+Ridge,forward,sklearn,{'model__alpha': 0.01}
+XGBoost,forward,xgboost,"{'learning_rate': 0.05, 'max_depth': 3, 'n_estimators': 100, 'subsample': 0.8}"
+Ridge,backward,sklearn,{'model__alpha': 1000}
+XGBoost,backward,xgboost,"{'learning_rate': 0.05, 'max_depth': 3, 'n_estimators': 100, 'subsample': 0.8}"
+LSTM,backward,torch,"{'sequence_length': 20, 'hidden_size': 64, 'num_layers': 1, 'dropout': 0.2, 'learning_rate': 0.001, 'batch_size': 64, 'max_epochs': 50, 'patience': 8}"
