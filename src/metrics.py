@@ -45,7 +45,9 @@ def long_cash_strategy_returns(
     predicted_horizon_returns: pd.Series,
     threshold: float = 0.0,
     transaction_cost: float = 0.0005,
+    returns_are_log: bool = False,
 ) -> pd.DataFrame:
+    daily_returns = np.expm1(daily_returns) if returns_are_log else daily_returns
     frame = pd.DataFrame(
         {
             "daily_return": daily_returns,
