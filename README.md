@@ -1,86 +1,68 @@
 # QQQ 5-Day Return Forecasting
 
-Machine learning project for forecasting the future 5-day log return of the QQQ ETF.
+## Overview
 
-The project is framed as a financial time-series task: instead of predicting the exact price level, models estimate `future_5d_log_return`, and the final model is evaluated both with regression metrics and a simple `long/cash` trading strategy.
+Notebook-based experiment forecasting the next five trading days' log return for
+the QQQ ETF from daily OHLCV data. It compares Ridge regression, XGBoost, and an
+LSTM, then evaluates a long/cash strategy against buy-and-hold.
 
-## Project Summary
+## Quick start
 
-- Instrument: QQQ ETF
-- Data frequency: daily OHLCV
-- Period: 2000-01-03 to 2026-06-12
-- Target: future 5-day log return
-- Features generated: 695
-- Feature selection: low variance filter, correlation filter, Random Forest importance, Forward Selection, Backward Selection
-- Models: Ridge Regression, XGBoost, LSTM
-- Final model: Ridge Regression on the Backward Selection feature set
-
-## Main Results
-
-Best validation model by RMSE:
-
-- `Ridge / backward`
-- validation RMSE: `0.033893`
-
-Final test metrics:
-
-- MAE: `0.021475`
-- RMSE: `0.027677`
-- SMAPE: `162.448`
-- R^2: `-0.0316`
-- directional accuracy: `0.5374`
-
-Backtest summary:
-
-- `long/cash` total return: `90.4%`
-- `buy-and-hold` total return: `167.7%`
-- `long/cash` Sharpe: `1.21`
-- `buy-and-hold` Sharpe: `1.43`
-- `long/cash` max drawdown: `-17.7%`
-- `buy-and-hold` max drawdown: `-22.8%`
-
-The strategy did not outperform buy-and-hold by return or Sharpe ratio, but it reduced maximum drawdown. In this setup, the model is more useful as a risk-control signal than as a standalone alpha source.
-
-## Repository Structure
-
-```text
-.
-├── HW3_QQQ_5d_return_report.ipynb
-├── artifacts
-│   ├── figures
-│   └── tables
-├── data
-│   └── raw
-│       └── QQQ_ohlcv.csv
-├── src
-│   ├── config.py
-│   ├── data.py
-│   ├── features.py
-│   ├── metrics.py
-│   ├── models.py
-│   ├── plots.py
-│   └── selection.py
-└── requirements.txt
-```
-
-## How To Run
-
-Create and activate a virtual environment, then install dependencies:
+Requires Python 3.12. Run these commands from the repository root. The raw QQQ
+snapshot and cached experiment results are included.
 
 ```bash
-python3 -m venv .venv
+python3.12 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
+python -m pip install -r requirements.txt notebook
+jupyter notebook HW3_QQQ_5d_return_report.ipynb
 ```
 
-Open and run:
+Select the Python kernel from `.venv` and run the notebook cells in order. If
+Jupyter asks for the original `hw3-qqq` kernel, choose `Python 3 (ipykernel)`
+from the new environment.
 
-```text
-HW3_QQQ_5d_return_report.ipynb
+## Usage
+
+To execute the report without the web UI and keep its executed copy in a separate
+file, use the same environment.
+
+```bash
+jupyter nbconvert --to notebook --execute \
+  --ExecutePreprocessor.kernel_name=python3 \
+  --output-dir=/tmp --output qqq-executed \
+  HW3_QQQ_5d_return_report.ipynb
 ```
 
-The notebook uses cached tables and figures from `artifacts/` where available, so rerunning the report is fast. The source modules in `src/` contain the data loading, feature engineering, feature selection, model training, and backtest logic.
+The notebook uses the checked-in OHLCV snapshot from 2000-01-03 to 2026-06-12
+and reuses result tables where available. It can write tables and figures back
+to `artifacts/` even when it reuses cached results.
 
-## Notes
+## Results
 
-The project intentionally uses chronological train, validation, and test splits to avoid look-ahead leakage. The final backtest shifts the signal by one day and includes a 5 bps transaction cost on position changes.
+The notebook generates 695 features and compares variance and correlation
+filters, random forest importance, and forward and backward selection on
+chronologically ordered data. Ridge with backward-selected features had the
+lowest validation RMSE, `0.033893`.
+
+On the test split, Ridge recorded MAE `0.021475`, RMSE `0.027677`, SMAPE `162.448`,
+R² `-0.0316`, and directional accuracy `53.74%`. The backtest applies a
+one-day signal lag and a 5 basis point cost on position changes.
+
+| Strategy | Total return | Sharpe | Maximum drawdown |
+| --- | ---: | ---: | ---: |
+| Model long/cash | 90.4% | 1.21 | -17.7% |
+| Buy-and-hold | 167.7% | 1.43 | -22.8% |
+
+In this run, lower drawdown came with lower return and Sharpe. The current
+chronological splits have no gap at the boundaries, so adjacent five-day
+targets can overlap across splits.
+
+## Project structure
+
+| Path | Purpose |
+| --- | --- |
+| [`HW3_QQQ_5d_return_report.ipynb`](HW3_QQQ_5d_return_report.ipynb) | Data analysis, model selection, evaluation, and backtest |
+| [`data/raw/QQQ_ohlcv.csv`](data/raw/QQQ_ohlcv.csv) | Daily OHLCV snapshot |
+| [`src/`](src/) | Data, feature engineering, model training, and evaluation helpers |
+| [`artifacts/tables/`](artifacts/tables/) and [`artifacts/figures/`](artifacts/figures/) | Saved metrics, predictions, and plots |
