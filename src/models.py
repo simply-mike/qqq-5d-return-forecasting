@@ -18,6 +18,7 @@ from sklearn.model_selection import GridSearchCV, TimeSeriesSplit
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
+from .config import FORECAST_HORIZON
 from .metrics import smape
 
 
@@ -93,7 +94,7 @@ def train_ridge_model(
         pipeline,
         param_grid={"model__alpha": list(alphas)},
         scoring="neg_root_mean_squared_error",
-        cv=TimeSeriesSplit(n_splits=n_splits),
+        cv=TimeSeriesSplit(n_splits=n_splits, gap=FORECAST_HORIZON),
         n_jobs=n_jobs,
     )
     search.fit(X_train, y_train)
@@ -136,7 +137,7 @@ def train_boosting_model(
         model,
         param_grid=param_grid,
         scoring="neg_root_mean_squared_error",
-        cv=TimeSeriesSplit(n_splits=n_splits),
+        cv=TimeSeriesSplit(n_splits=n_splits, gap=FORECAST_HORIZON),
         n_jobs=n_jobs,
     )
     search.fit(X_train, y_train)

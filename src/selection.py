@@ -13,6 +13,8 @@ from sklearn.model_selection import TimeSeriesSplit
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
+from .config import FORECAST_HORIZON
+
 
 @dataclass(frozen=True)
 class ChronologicalSplit:
@@ -25,20 +27,28 @@ def chronological_train_validation_test_split(
     index: pd.Index,
     train_size: float = 0.70,
     validation_size: float = 0.15,
+    *,
+    gap: int = FORECAST_HORIZON,
 ) -> ChronologicalSplit:
+    """Split an ordered index and purge the targets just before each holdout."""
+
     if not 0 < train_size < 1:
         raise ValueError("train_size must be between 0 and 1.")
     if not 0 < validation_size < 1:
         raise ValueError("validation_size must be between 0 and 1.")
     if train_size + validation_size >= 1:
         raise ValueError("train_size + validation_size must be below 1.")
+    if gap < 0:
+        raise ValueError("gap must be non-negative.")
 
     n = len(index)
     train_end = int(n * train_size)
     validation_end = int(n * (train_size + validation_size))
+    if train_end <= gap or validation_end - train_end <= gap:
+        raise ValueError("train and validation must each contain more observations than gap.")
     return ChronologicalSplit(
-        train_index=index[:train_end],
-        validation_index=index[train_end:validation_end],
+        train_index=index[: train_end - gap],
+        validation_index=index[train_end : validation_end - gap],
         test_index=index[validation_end:],
     )
 
@@ -204,7 +214,7 @@ def evaluate_feature_subset(
     if not features:
         return np.inf
     estimator = _make_default_estimator() if estimator is None else estimator
-    splitter = TimeSeriesSplit(n_splits=n_splits)
+    splitter = TimeSeriesSplit(n_splits=n_splits, gap=FORECAST_HORIZON)
     fold_losses = []
     for train_idx, validation_idx in splitter.split(X):
         model = clone(estimator)

@@ -9,7 +9,7 @@ LSTM, then evaluates a long/cash strategy against buy-and-hold.
 ## Quick start
 
 Requires Python 3.12. Run these commands from the repository root. The raw QQQ
-snapshot and cached experiment results are included.
+snapshot and saved experiment results are included.
 
 ```bash
 python3.12 -m venv .venv
@@ -18,9 +18,7 @@ python -m pip install -r requirements.txt notebook
 jupyter notebook HW3_QQQ_5d_return_report.ipynb
 ```
 
-Select the Python kernel from `.venv` and run the notebook cells in order. If
-Jupyter asks for the original `hw3-qqq` kernel, choose `Python 3 (ipykernel)`
-from the new environment.
+Select the Python kernel from `.venv` and run the notebook cells in order.
 
 ## Usage
 
@@ -30,33 +28,33 @@ file, use the same environment.
 ```bash
 jupyter nbconvert --to notebook --execute \
   --ExecutePreprocessor.kernel_name=python3 \
+  --ExecutePreprocessor.timeout=900 \
   --output-dir=/tmp --output qqq-executed \
   HW3_QQQ_5d_return_report.ipynb
 ```
 
 The notebook uses the checked-in OHLCV snapshot from 2000-01-03 to 2026-06-12
-and reuses result tables where available. It can write tables and figures back
-to `artifacts/` even when it reuses cached results.
+and rebuilds the experiment tables and figures under `artifacts/`.
 
 ## Results
 
 The notebook generates 695 features and compares variance and correlation
 filters, random forest importance, and forward and backward selection on
-chronologically ordered data. Ridge with backward-selected features had the
-lowest validation RMSE, `0.033893`.
+chronologically ordered data. Train/validation, validation/test, and CV
+boundaries leave a five-observation gap so training targets end before the
+next evaluation period. Models are compared on the same validation dates.
+Ridge with backward-selected features had the lowest validation RMSE, `0.034078`.
 
-On the test split, Ridge recorded MAE `0.021475`, RMSE `0.027677`, SMAPE `162.448`,
-R² `-0.0316`, and directional accuracy `53.74%`. The backtest applies a
+On the test split, Ridge recorded MAE `0.021460`, RMSE `0.027637`, SMAPE `163.053`,
+R² `-0.0286`, and directional accuracy `52.64%`. The backtest applies a
 one-day signal lag and a 5 basis point cost on position changes.
 
 | Strategy | Total return | Sharpe | Maximum drawdown |
 | --- | ---: | ---: | ---: |
-| Model long/cash | 90.4% | 1.21 | -17.7% |
+| Model long/cash | 92.1% | 1.24 | -17.3% |
 | Buy-and-hold | 167.7% | 1.43 | -22.8% |
 
-In this run, lower drawdown came with lower return and Sharpe. The current
-chronological splits have no gap at the boundaries, so adjacent five-day
-targets can overlap across splits.
+In this run, lower drawdown came with lower return and Sharpe.
 
 ## Project structure
 
