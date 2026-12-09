@@ -1,6 +1,5 @@
 from pathlib import Path
 
-
 RANDOM_SEED = 42
 
 TICKER = "QQQ"

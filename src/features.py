@@ -5,7 +5,6 @@ import pandas as pd
 
 from .config import FORECAST_HORIZON, TARGET_COLUMN
 
-
 PRICE_COL = "Adj Close"
 
 

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
-import random
 import os
+import random
 from dataclasses import dataclass
 from typing import Iterable
 
@@ -20,7 +20,6 @@ from sklearn.preprocessing import StandardScaler
 
 from .config import FORECAST_HORIZON
 from .metrics import smape
-
 
 os.environ.setdefault("LOKY_MAX_CPU_COUNT", "1")
 
