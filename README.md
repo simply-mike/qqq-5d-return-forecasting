@@ -8,7 +8,7 @@
 
 ## Overview
 
-Notebook-based experiment forecasting the next five trading days' log return for
+Research pipeline forecasting the next five trading days' log return for
 the QQQ ETF from daily OHLCV data. It compares Ridge regression, XGBoost, and an
 LSTM, then evaluates a long/cash strategy against buy-and-hold.
 
@@ -19,30 +19,27 @@ snapshot and saved experiment results are included.
 
 ```bash
 uv sync --locked
-uv run --locked jupyter notebook notebooks/HW3_QQQ_5d_return_report.ipynb
+uv run --locked python -m src.pipeline
 ```
 
-Select the Python kernel from `.venv` and run the notebook cells in order.
+The pipeline loads the bundled OHLCV snapshot, selects features, trains the
+models, and runs the holdout backtest. It writes tables and plots under
+`artifacts/` and the feature matrix under `data/processed/`.
 
 ## Usage
 
-To execute the report without the web UI and keep its executed copy in a separate
-file, use the same environment.
+Use a separate output directory to keep the reports from different runs.
 
 ```bash
-uv run --locked jupyter nbconvert --to notebook --execute \
-  --ExecutePreprocessor.kernel_name=python3 \
-  --ExecutePreprocessor.timeout=900 \
-  --output-dir=/tmp --output qqq-executed \
-  notebooks/HW3_QQQ_5d_return_report.ipynb
+uv run --locked python -m src.pipeline --output-dir /tmp/qqq-results
 ```
 
-The notebook uses the checked-in OHLCV snapshot from 2000-01-03 to 2026-06-12
-and rebuilds the experiment tables and figures under `artifacts/`.
+Open the [report notebook](notebooks/qqq_forecast_report.ipynb) to inspect the
+saved tables and plots.
 
 ## Results
 
-The notebook generates 695 features and compares variance and correlation
+The pipeline generates 695 features and compares variance and correlation
 filters, random forest importance, and forward and backward selection on
 chronologically ordered data. Train/validation, validation/test, and CV
 boundaries leave a five-observation gap so training targets end before the
@@ -70,7 +67,7 @@ uv run --locked ruff check
 
 | Path | Purpose |
 | --- | --- |
-| [`notebooks/HW3_QQQ_5d_return_report.ipynb`](notebooks/HW3_QQQ_5d_return_report.ipynb) | Data analysis, model selection, evaluation, and backtest |
+| [`src/pipeline.py`](src/pipeline.py) | Training, model selection, and holdout backtest |
 | [`data/raw/QQQ_ohlcv.csv`](data/raw/QQQ_ohlcv.csv) | Daily OHLCV snapshot |
 | [`src/`](src/) | Data, feature engineering, model training, and evaluation helpers |
 | [`artifacts/tables/`](artifacts/tables/) and [`artifacts/figures/`](artifacts/figures/) | Saved metrics, predictions, and plots |
