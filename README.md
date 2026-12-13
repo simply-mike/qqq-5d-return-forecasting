@@ -17,6 +17,8 @@ LSTM, then evaluates a long/cash strategy against buy-and-hold.
 Requires Python 3.12 and uv. Run these commands from the repository root. The raw QQQ
 snapshot and saved experiment results are included.
 
+On macOS, install the OpenMP runtime for XGBoost with `brew install libomp`.
+
 ```bash
 uv sync --locked
 uv run --locked python -m src.pipeline

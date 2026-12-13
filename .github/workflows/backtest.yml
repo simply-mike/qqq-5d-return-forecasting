@@ -22,6 +22,9 @@ jobs:
           version: "0.13.10"
           python-version: "3.12"
 
+      - name: Install OpenMP for XGBoost
+        run: brew install libomp
+
       - name: Install dependencies
         run: uv sync --locked
 
