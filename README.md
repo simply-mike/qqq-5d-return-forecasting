@@ -61,7 +61,11 @@ In this run, lower drawdown came with lower return and Sharpe.
 
 ```bash
 uv run --locked ruff check
+uv run --locked python -m unittest discover -s tests -v
 ```
+
+Run the [Backtest workflow](https://github.com/simply-mike/qqq-5d-return-forecasting/actions/workflows/backtest.yml)
+manually to download regenerated tables and figures as a GitHub Actions artifact.
 
 ## Project structure
 

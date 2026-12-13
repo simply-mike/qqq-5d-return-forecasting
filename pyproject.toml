@@ -18,9 +18,10 @@ dependencies = [
 ]
 
 [dependency-groups]
+ci = ["numpy", "pandas", "ruff>=0.17.7", "scikit-learn"]
 dev = [
+    { include-group = "ci" },
     "jupyter",
-    "ruff>=0.17.7",
 ]
 
 [tool.ruff]

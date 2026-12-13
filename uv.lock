@@ -1650,9 +1650,18 @@ dependencies = [
 ]
 
 [package.dev-dependencies]
+ci = [
+    { name = "numpy" },
+    { name = "pandas" },
+    { name = "ruff" },
+    { name = "scikit-learn" },
+]
 dev = [
     { name = "jupyter" },
+    { name = "numpy" },
+    { name = "pandas" },
     { name = "ruff" },
+    { name = "scikit-learn" },
 ]
 
 [package.metadata]
@@ -1670,9 +1679,18 @@ requires-dist = [
 ]
 
 [package.metadata.requires-dev]
+ci = [
+    { name = "numpy" },
+    { name = "pandas" },
+    { name = "ruff", specifier = ">=0.17.7" },
+    { name = "scikit-learn" },
+]
 dev = [
     { name = "jupyter" },
+    { name = "numpy" },
+    { name = "pandas" },
     { name = "ruff", specifier = ">=0.17.7" },
+    { name = "scikit-learn" },
 ]
 
 [[package]]
